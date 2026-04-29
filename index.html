@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6ee">
+<title>Mikaelalle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Gold ring SVG symbol (suomalaistyylinen sileä kultarengas) -->
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff3a3"/>
+        <stop offset="35%" stop-color="#f4c430"/>
+        <stop offset="65%" stop-color="#daa520"/>
+        <stop offset="100%" stop-color="#8b6508"/>
+      </linearGradient>
+      <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="50%" stop-color="#e8f4ff"/>
+        <stop offset="100%" stop-color="#a8c8e0"/>
+      </linearGradient>
+    </defs>
+    <symbol id="gold-ring" viewBox="0 0 32 32">
+      <!-- gold band -->
+      <ellipse cx="16" cy="22" rx="9.5" ry="8.5" fill="none" stroke="url(#goldGrad)" stroke-width="3.2"/>
+      <ellipse cx="16" cy="22" rx="7.8" ry="6.8" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
+      <path d="M 9 18 A 9.5 8.5 0 0 1 14 14.5" fill="none" stroke="#fffbe0" stroke-width="0.8" opacity="0.7" stroke-linecap="round"/>
+      <!-- claw setting -->
+      <path d="M13.4 13 L18.6 13 L18.8 16 L13.2 16 Z" fill="url(#goldGrad)"/>
+      <!-- diamond -->
+      <polygon points="13.8,9 18.2,9 19.8,12.5 16,16 12.2,12.5" fill="url(#diamondGrad)" stroke="#cce0ee" stroke-width="0.4" stroke-linejoin="round"/>
+      <line x1="13.8" y1="9" x2="16" y2="16" stroke="#9bbcd6" stroke-width="0.3" opacity="0.6"/>
+      <line x1="18.2" y1="9" x2="16" y2="16" stroke="#9bbcd6" stroke-width="0.3" opacity="0.6"/>
+      <!-- diamond shine -->
+      <polygon points="14.5,9.5 17,9.5 16,11" fill="#ffffff" opacity="0.85"/>
+    </symbol>
+  </svg>
+
+  <div class="container">
+    <header>
+      <h1>Mikaelalle</h1>
+      <p class="subtitle">avaa yksi ovi päivässä</p>
+      <div class="header-countdown" id="headerCountdown" style="display:none">
+        <span class="label">kotona</span>
+        <span class="time" id="headerCountdownTime">—</span>
+      </div>
+      <button class="ring-spot" data-ring="1" aria-label="löytöesine"
+        style="top: 0; right: 0;">
+        <svg viewBox="0 0 32 32"><use href="#gold-ring"/></svg>
+      </button>
+    </header>
+
+    <div id="testBanner" class="test-banner" style="display:none">
+      🔧 testimoodi päällä — kaikki ovet avoinna. Aseta TEST_MODE = false ennen jakamista.
+      <button id="resetBtn" type="button">resetoi (tyhjennä avatut + sormukset)</button>
+    </div>
+
+    <div class="doors-grid" id="doors"></div>
+
+    <div class="code-section">
+      <h3>Saitko salaisen koodin?</h3>
+      <form class="code-form" id="codeForm" autocomplete="off">
+        <input type="text" id="codeInput" placeholder="kirjoita tähän…" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        <button type="submit">avaa</button>
+      </form>
+      <div class="code-feedback" id="codeFeedback"></div>
+      <details class="code-hints">
+        <summary>vihjeitä koodeihin?</summary>
+        <ol>
+          <li>Yks sana mun suusta joka aamu.</li>
+          <li>Tää tunne ei satu kropassa, mut tuntuu silti. Tulee ku bussipysäkki jää taakse ja toinen istuu siellä yhä. Eläimillä ei oo tätä.</li>
+          <li>Kahvi yli, sukatkin eripari, sade ilman sateenvarjoa, akku 1 % — kuvaa tää kaikki kahdella sanalla.</li>
+        </ol>
+        <p style="margin-top:10px;font-size:0.78rem;opacity:0.8">jokainen oikein arvattu koodi paljastaa myös sormuksen ✨</p>
+      </details>
+    </div>
+
+    <div class="ring-counter" id="ringCounter">
+      <svg class="ring-mini" viewBox="0 0 32 32"><use href="#gold-ring"/></svg>
+      <span id="ringCount">0</span> / 10
+    </div>
+
+    <footer id="footer">
+      ♡
+      <button class="ring-spot" data-ring="2" aria-label="löytöesine"
+        style="top: 50%; right: calc(50% - 70px); transform: translateY(-50%);">
+        <svg viewBox="0 0 32 32"><use href="#gold-ring"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
